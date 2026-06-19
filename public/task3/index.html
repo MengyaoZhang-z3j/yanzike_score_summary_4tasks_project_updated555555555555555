@@ -1,0 +1,623 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>任务三：产业密码</title>
+  <style>
+    :root{
+      --green:#2f7d4f;
+      --green-dark:#1f5f3b;
+      --green-soft:#eaf6ef;
+      --tea:#b98645;
+      --cream:#fffaf0;
+      --line:#d9e7dd;
+      --text:#1f2d25;
+      --muted:#66766c;
+      --shadow:0 16px 38px rgba(31,95,59,.12);
+      --radius:20px;
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      font-family:"Microsoft YaHei","PingFang SC","Noto Sans SC",Arial,sans-serif;
+      color:var(--text);
+      background:
+        radial-gradient(circle at 10% 6%, rgba(74,146,91,.20), transparent 30%),
+        radial-gradient(circle at 92% 10%, rgba(185,134,69,.16), transparent 28%),
+        linear-gradient(180deg,#f5fbf7 0%,#fffaf0 100%);
+      min-height:100vh;
+      line-height:1.65;
+    }
+    .wrap{max-width:1180px;margin:auto;padding:28px 20px 56px;}
+    .hero{
+      background:rgba(255,255,255,.94);
+      border:1px solid var(--line);
+      border-radius:28px;
+      box-shadow:var(--shadow);
+      overflow:hidden;
+      display:grid;
+      grid-template-columns:1.18fr .82fr;
+      min-height:310px;
+    }
+    .hero-main{padding:34px 36px;position:relative;}
+    .eyebrow{
+      display:inline-flex;align-items:center;gap:8px;border-radius:999px;
+      padding:6px 13px;color:var(--green-dark);background:var(--green-soft);
+      font-weight:800;font-size:14px;
+    }
+    h1{margin:16px 0 10px;color:#173d28;font-size:34px;line-height:1.22;letter-spacing:.5px;}
+    .lead{color:var(--muted);font-size:18px;max-width:760px;margin:0;}
+    .chips{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px;}
+    .chip{border:1px solid var(--line);background:#fff;color:var(--green-dark);border-radius:999px;padding:8px 13px;font-weight:800;font-size:14px;}
+    .hero-visual{background:linear-gradient(160deg,#eaf6ef,#fff7e6);display:flex;align-items:center;justify-content:center;padding:28px;border-left:1px solid var(--line);}
+    .visual-card{width:100%;max-width:390px;background:#fff;border:1px solid var(--line);border-radius:22px;padding:22px;box-shadow:0 12px 26px rgba(31,95,59,.12);}
+    .visual-row{display:flex;gap:12px;align-items:center;margin:13px 0;padding:12px;background:#f8fcf9;border:1px solid #e0eee4;border-radius:16px;}
+    .visual-icon{width:42px;height:42px;flex:0 0 auto;border-radius:14px;display:grid;place-items:center;color:#fff;font-weight:900;background:linear-gradient(135deg,var(--green),#79b35f);}
+    .top-tabs{display:flex;gap:12px;flex-wrap:wrap;margin-top:22px;}
+    .tab-btn{display:inline-block;border:1px solid var(--line);background:#fff;color:var(--green-dark);border-radius:999px;padding:10px 18px;font-weight:900;font-family:inherit;cursor:pointer;transition:.18s;}
+    .tab-btn:hover{transform:translateY(-1px);border-color:#9dccaa;}
+    .mode-toggle{position:absolute;opacity:0;pointer-events:none;}
+    .page-panel{display:none;}
+    #modeStudent:checked ~ .hero .tab-btn[for="modeStudent"],
+    #modeTeacher:checked ~ .hero .tab-btn[for="modeTeacher"]{color:#fff;background:linear-gradient(135deg,var(--green),var(--green-dark));border-color:transparent;box-shadow:0 10px 20px rgba(47,125,79,.22);}
+    #modeStudent:checked ~ #studentPage{display:block;}
+    #modeTeacher:checked ~ #teacherPage{display:block;}
+    .page-panel.active{display:block;}
+    .card{margin-top:22px;background:rgba(255,255,255,.94);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:26px;}
+    .section-title{display:flex;align-items:flex-start;justify-content:space-between;gap:16px;margin-bottom:18px;}
+    h2{margin:0;font-size:24px;color:#173d28;}
+    h3{margin:0 0 10px;color:#173d28;}
+    .score-pill{white-space:nowrap;border-radius:999px;padding:7px 13px;font-weight:900;color:#8a560e;background:#fff4dc;border:1px solid #f0d7a5;}
+    .tip{background:var(--green-soft);border:1px solid #d2e9d9;border-radius:16px;padding:14px 16px;color:#315d42;margin-bottom:18px;}
+    .student-info{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-bottom:16px;}
+    label{display:block;margin-bottom:6px;font-weight:800;color:#284335;}
+    input{width:100%;border:1px solid var(--line);border-radius:14px;padding:12px 13px;font:inherit;outline:none;background:#fff;}
+    input:focus{border-color:#8bbd9b;box-shadow:0 0 0 3px rgba(47,125,79,.12);}
+    .matching-layout{display:grid;grid-template-columns:.95fr 1.25fr;gap:18px;align-items:start;}
+    .bank,.factor-board{border:1px dashed #b9d5c1;border-radius:20px;padding:16px;background:#fbfffc;min-height:280px;}
+    .bank-title,.board-title{font-weight:900;color:var(--green-dark);margin-bottom:12px;display:flex;justify-content:space-between;gap:10px;align-items:center;}
+    .evidence-card{user-select:none;cursor:grab;border:1px solid var(--line);background:#fff;border-radius:16px;padding:12px 13px;margin:10px 0;box-shadow:0 8px 16px rgba(31,95,59,.08);font-weight:800;color:#263b30;transition:.18s;}
+    .evidence-card:hover{transform:translateY(-1px);border-color:#9dccaa;}
+    .evidence-card:active{cursor:grabbing}
+    .evidence-card.selected{outline:3px solid rgba(47,125,79,.25);border-color:var(--green);background:#f2faf4;}
+    .evidence-card.correct{border-color:#80b56f;background:#f0f8f1;}
+    .evidence-card.wrong{border-color:#e6b1b1;background:#fff4f4;}
+    .factor-board{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;border-style:solid;}
+    .factor-box{min-height:220px;border:1px dashed #b8d1bf;border-radius:18px;padding:12px;background:#fff;transition:.18s;display:flex;flex-direction:column;gap:8px;}
+    .factor-box.over{background:#edf8f1;border-color:var(--green);}
+    .factor-name{text-align:center;font-weight:900;color:#fff;border-radius:12px;padding:9px 8px;margin-bottom:4px;}
+    .factor-box[data-factor="政策"] .factor-name{background:linear-gradient(135deg,#2f7d4f,#1f5f3b)}
+    .factor-box[data-factor="旅游文化"] .factor-name{background:linear-gradient(135deg,#b98645,#8a560e)}
+    .factor-box[data-factor="基础设施"] .factor-name{background:linear-gradient(135deg,#3678b8,#235c8d)}
+    .factor-box[data-factor="交通"] .factor-name{background:linear-gradient(135deg,#6c73c9,#444a9d)}
+    .factor-box[data-factor="市场"] .factor-name{background:linear-gradient(135deg,#d9834a,#ac5421)}
+    .empty-hint{color:#9aa99f;text-align:center;font-size:13px;margin:auto 0;padding:8px;border-radius:12px;background:#fbfffc;}
+    .actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px;}
+    button{border:0;border-radius:999px;padding:10px 18px;font-weight:900;font-family:inherit;cursor:pointer;transition:.18s;}
+    button:hover{transform:translateY(-1px);filter:brightness(1.02)}
+    .btn-primary{color:#fff;background:linear-gradient(135deg,var(--green),var(--green-dark));box-shadow:0 10px 20px rgba(47,125,79,.22);}
+    .btn-secondary{color:var(--green-dark);background:#fff;border:1px solid var(--line);}
+    .btn-warn{color:#8a560e;background:#fff4dc;border:1px solid #f0d7a5;}
+    .result{display:none;margin-top:20px;border-radius:22px;border:1px solid #d5eadb;background:linear-gradient(160deg,#f7fff9,#fff7e8);padding:24px;box-shadow:var(--shadow);}
+    .result.show{display:block}
+    .score-large{font-size:48px;line-height:1;color:var(--green-dark);font-weight:1000;}
+    .score-detail{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:16px 0;}
+    .score-card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:14px;}
+    .score-card b{display:block;color:var(--green-dark);font-size:22px;}
+    .answer-table{width:100%;border-collapse:collapse;margin-top:16px;background:#fff;border-radius:16px;overflow:hidden;border:1px solid var(--line);}
+    .answer-table th,.answer-table td{padding:12px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top;font-size:14px;}
+    .answer-table th{background:#f1f8f3;color:#214f33;}
+    .answer-table tr:last-child td{border-bottom:0}
+    .muted{color:var(--muted)}
+    .save-note{border-radius:14px;padding:12px 14px;margin:12px 0 16px;font-weight:800;}
+    .save-ok{background:#edf8f1;color:#245b36;border:1px solid #cae6d2;}
+    .save-local{background:#fff4dc;color:#8a560e;border:1px solid #f0d7a5;}
+    .teacher-login-row{display:grid;grid-template-columns:1fr auto;gap:10px;align-items:center;margin-top:14px;}
+    .compact-actions{margin-top:0}
+    .teacher-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;}
+    .table-scroll{overflow:auto;}
+    .empty-state{border:1px dashed #b9d5c1;background:#fbfffc;color:var(--muted);border-radius:16px;padding:18px;text-align:center;}
+    .issue-list{display:grid;gap:10px;}
+    .issue-item{display:grid;grid-template-columns:70px 1fr;gap:12px;align-items:start;border:1px solid var(--line);background:#fff;border-radius:16px;padding:13px 14px;}
+    .issue-item b{color:#8a560e;background:#fff4dc;border:1px solid #f0d7a5;border-radius:999px;text-align:center;padding:4px 8px;}
+    .footer{text-align:center;color:var(--muted);margin-top:28px;font-size:14px;}
+    @media (max-width:980px){
+      .hero,.matching-layout,.student-info,.factor-board,.score-detail,.teacher-login-row,.teacher-stats{grid-template-columns:1fr;}
+      .hero-visual{border-left:0;border-top:1px solid var(--line)}
+      h1{font-size:28px}
+      .factor-box{min-height:150px}
+      .section-title{flex-direction:column}
+    }
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <input class="mode-toggle" type="radio" name="pageMode" id="modeStudent" checked>
+    <input class="mode-toggle" type="radio" name="pageMode" id="modeTeacher">
+    <section class="hero">
+      <div class="hero-main">
+        <span class="eyebrow">任务三 · 产业密码</span>
+        <h1>社会经济因素怎样推动茶园发展？</h1>
+        <p class="lead">学生在同一页面完成材料证据卡配对；教师在同一页面输入口令查看总分、正确率、共性问题和提交明细。</p>
+        <div class="chips">
+          <span class="chip">政策</span>
+          <span class="chip">旅游文化</span>
+          <span class="chip">基础设施</span>
+          <span class="chip">交通</span>
+          <span class="chip">市场</span>
+        </div>
+        <div class="top-tabs">
+          <label for="modeStudent" id="studentTab" class="tab-btn">学生作答</label>
+          <label for="modeTeacher" id="teacherTab" class="tab-btn">教师查看</label>
+        </div>
+      </div>
+      <div class="hero-visual">
+        <div class="visual-card">
+          <h3>产业发展逻辑</h3>
+          <div class="visual-row"><div class="visual-icon">政</div><div><b>政策引导</b><br><span class="muted">绿色发展、茶旅融合</span></div></div>
+          <div class="visual-row"><div class="visual-icon">游</div><div><b>旅游带动</b><br><span class="muted">游、品、学、尝、住</span></div></div>
+          <div class="visual-row"><div class="visual-icon">市</div><div><b>市场认可</b><br><span class="muted">品质提升、消费者认可</span></div></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="studentPage" class="page-panel">
+      <section class="card">
+        <div class="section-title">
+          <div>
+            <h2>学生信息</h2>
+            <p class="muted">填写后完成卡片配对，提交即可查看得分、反馈和正确答案。</p>
+          </div>
+          <span class="score-pill">答对1个2分｜满分10分</span>
+        </div>
+        <div class="student-info">
+          <div><label>姓名</label><input id="studentName" placeholder="请输入姓名"></div>
+          <div><label>班级</label><input id="studentClass" placeholder="如：八年1班"></div>
+          <div><label>小组</label><input id="studentGroup" placeholder="如：第2组"></div>
+        </div>
+        <div class="tip"><b>操作说明：</b>把左侧“材料证据卡”拖到右侧对应的“因素框”中。电脑端可拖拽；平板或手机端可先点击证据卡，再点击因素框完成配对。</div>
+      </section>
+
+      <section class="card">
+        <div class="section-title">
+          <div>
+            <h2>任务三：产业密码</h2>
+            <p class="muted">社会经济因素怎样推动茶园发展？</p>
+          </div>
+          <span class="score-pill">卡片配对</span>
+        </div>
+
+        <div class="matching-layout">
+          <div class="bank">
+            <div class="bank-title"><span>材料证据卡</span><span class="muted">共 5 张</span></div>
+            <div id="cardBank"></div>
+          </div>
+          <div class="factor-board" id="factorBoard">
+            <div class="factor-box" data-factor="政策"><div class="factor-name">政策</div><div class="empty-hint">放入对应证据</div></div>
+            <div class="factor-box" data-factor="旅游文化"><div class="factor-name">旅游文化</div><div class="empty-hint">放入对应证据</div></div>
+            <div class="factor-box" data-factor="基础设施"><div class="factor-name">基础设施</div><div class="empty-hint">放入对应证据</div></div>
+            <div class="factor-box" data-factor="交通"><div class="factor-name">交通</div><div class="empty-hint">放入对应证据</div></div>
+            <div class="factor-box" data-factor="市场"><div class="factor-name">市场</div><div class="empty-hint">放入对应证据</div></div>
+          </div>
+        </div>
+
+        <div class="actions">
+          <button class="btn-primary" onclick="submitAnswer()">提交并查看得分</button>
+          <button class="btn-secondary" onclick="autoFill()">一键演示正确配对</button>
+          <button class="btn-warn" onclick="resetTask()">重置</button>
+        </div>
+        <div id="result" class="result"></div>
+      </section>
+    </section>
+
+    <section id="teacherPage" class="page-panel">
+      <section class="card">
+        <div class="section-title">
+          <div>
+            <h2>教师端</h2>
+            <p class="muted">学生端和教师端在同一个网页内切换。请输入教师口令查看统计。</p>
+          </div>
+          <span class="score-pill">默认口令：tea123</span>
+        </div>
+        <div class="visual-card" style="max-width:none;box-shadow:none;">
+          <h3>教师口令</h3>
+          <p class="muted">本地模拟网页直接读取本机浏览器记录；部署到 Render 后可集中查看全班提交记录。</p>
+          <div class="teacher-login-row">
+            <input id="teacherKey" type="password" placeholder="请输入教师口令" onkeydown="if(event.key==='Enter') loadTeacherData()" />
+            <button class="btn-primary" onclick="loadTeacherData()">查看统计</button>
+          </div>
+        </div>
+      </section>
+
+      <section class="card" id="teacherPanel" style="display:none;">
+        <div class="section-title">
+          <div>
+            <h2>班级整体情况</h2>
+            <p class="muted">数据来自学生端提交记录。</p>
+          </div>
+          <div class="actions compact-actions">
+            <button class="btn-secondary" onclick="loadTeacherData()">刷新</button>
+            <button class="btn-warn" onclick="clearTeacherData()">清空记录</button>
+          </div>
+        </div>
+        <div class="teacher-stats" id="teacherStats"></div>
+      </section>
+
+      <section class="card" id="factorPanel" style="display:none;">
+        <div class="section-title"><div><h2>各因素正确率</h2><p class="muted">正确率越低，越需要课堂重点讲评。</p></div></div>
+        <div id="factorStats"></div>
+      </section>
+
+      <section class="card" id="issuePanel" style="display:none;">
+        <div class="section-title"><div><h2>共性问题</h2><p class="muted">按学生错误次数自动汇总。</p></div></div>
+        <div id="commonIssues"></div>
+      </section>
+
+      <section class="card" id="recordsPanel" style="display:none;">
+        <div class="section-title"><div><h2>学生提交明细</h2><p class="muted">可用于记录课堂完成情况。</p></div></div>
+        <div class="table-scroll"><table class="answer-table" id="recordsTable"></table></div>
+      </section>
+    </section>
+
+    <div class="footer">任务三产业密码</div>
+  </main>
+
+  <script>
+    const TEACHER_PASSWORD = "tea123";
+    const evidenceCards = [
+      { id:"c1", text:"完善停车场、公厕、指示牌", factor:"基础设施" },
+      { id:"c2", text:"开通交通旅游专线", factor:"交通" },
+      { id:"c3", text:"政府推进绿色发展和茶旅融合", factor:"政策" },
+      { id:"c4", text:"生态茶品质提升，消费者认可度高", factor:"市场" },
+      { id:"c5", text:"游茶园、品茶香、学茶道、尝茶食、住茶宿", factor:"旅游文化" }
+    ];
+    let selectedCard = null;
+
+    function switchMode(mode){
+      const studentRadio = document.getElementById("modeStudent");
+      const teacherRadio = document.getElementById("modeTeacher");
+      if(studentRadio && teacherRadio){
+        studentRadio.checked = mode === "student";
+        teacherRadio.checked = mode === "teacher";
+      }
+      document.getElementById("studentPage").classList.toggle("active", false);
+      document.getElementById("teacherPage").classList.toggle("active", false);
+      if(mode === "teacher") setTimeout(() => document.getElementById("teacherKey").focus(), 80);
+    }
+
+    function bindModeSwitch(){
+      const studentRadio = document.getElementById("modeStudent");
+      const teacherRadio = document.getElementById("modeTeacher");
+      if(studentRadio){
+        studentRadio.addEventListener("change", () => { if(studentRadio.checked) switchMode("student"); });
+      }
+      if(teacherRadio){
+        teacherRadio.addEventListener("change", () => { if(teacherRadio.checked) switchMode("teacher"); });
+      }
+    }
+
+    function createCard(card){
+      const div = document.createElement("div");
+      div.className = "evidence-card";
+      div.draggable = true;
+      div.dataset.id = card.id;
+      div.dataset.factor = card.factor;
+      div.textContent = card.text;
+      div.addEventListener("click", event => {
+        event.stopPropagation();
+        document.querySelectorAll(".evidence-card").forEach(c => c.classList.remove("selected"));
+        selectedCard = div;
+        div.classList.add("selected");
+      });
+      div.addEventListener("dragstart", event => {
+        event.dataTransfer.setData("text/plain", card.id);
+        selectedCard = div;
+      });
+      return div;
+    }
+
+    function renderCards(){
+      const bank = document.getElementById("cardBank");
+      bank.innerHTML = "";
+      evidenceCards.forEach(card => bank.appendChild(createCard(card)));
+      document.querySelectorAll(".factor-box").forEach(box => {
+        box.querySelectorAll(".evidence-card").forEach(c => c.remove());
+        ensureHint(box);
+      });
+      selectedCard = null;
+      document.getElementById("result").className = "result";
+      document.getElementById("result").innerHTML = "";
+    }
+
+    function ensureHint(box){
+      const hint = box.querySelector(".empty-hint");
+      const hasCard = box.querySelector(".evidence-card");
+      if(hasCard && hint) hint.style.display = "none";
+      else if(hint) hint.style.display = "block";
+    }
+
+    function setupDrop(){
+      document.querySelectorAll(".factor-box").forEach(box => {
+        box.addEventListener("dragover", event => { event.preventDefault(); box.classList.add("over"); });
+        box.addEventListener("dragleave", () => box.classList.remove("over"));
+        box.addEventListener("drop", event => {
+          event.preventDefault();
+          box.classList.remove("over");
+          const id = event.dataTransfer.getData("text/plain");
+          const cardEl = document.querySelector(`.evidence-card[data-id="${id}"]`);
+          if(cardEl){ box.appendChild(cardEl); cardEl.classList.remove("selected"); selectedCard = null; refreshHints(); }
+        });
+        box.addEventListener("click", () => {
+          if(selectedCard){ box.appendChild(selectedCard); selectedCard.classList.remove("selected"); selectedCard = null; refreshHints(); }
+        });
+      });
+      const bank = document.getElementById("cardBank");
+      bank.addEventListener("dragover", event => event.preventDefault());
+      bank.addEventListener("drop", event => {
+        event.preventDefault();
+        const id = event.dataTransfer.getData("text/plain");
+        const cardEl = document.querySelector(`.evidence-card[data-id="${id}"]`);
+        if(cardEl){ bank.appendChild(cardEl); refreshHints(); }
+      });
+    }
+
+    function refreshHints(){ document.querySelectorAll(".factor-box").forEach(ensureHint); }
+
+    function autoFill(){
+      evidenceCards.forEach(card => {
+        const cardEl = document.querySelector(`.evidence-card[data-id="${card.id}"]`);
+        const box = document.querySelector(`.factor-box[data-factor="${card.factor}"]`);
+        if(cardEl && box) box.appendChild(cardEl);
+      });
+      refreshHints();
+    }
+
+    function resetTask(){
+      renderCards();
+      document.getElementById("studentName").value = "";
+      document.getElementById("studentClass").value = "";
+      document.getElementById("studentGroup").value = "";
+    }
+
+    function collectResult(){
+      let correct = 0;
+      const rows = [];
+      document.querySelectorAll(".evidence-card").forEach(card => {
+        const parentBox = card.closest(".factor-box");
+        const selectedFactor = parentBox ? parentBox.dataset.factor : "未配对";
+        const correctFactor = card.dataset.factor;
+        const isCorrect = selectedFactor === correctFactor;
+        if(isCorrect) correct++;
+        card.classList.remove("correct","wrong");
+        card.classList.add(isCorrect ? "correct" : "wrong");
+        rows.push({ text: card.textContent, selectedFactor, correctFactor, isCorrect });
+      });
+      const score = correct * 2;
+      const level = score === 10 ? "优秀" : score >= 8 ? "良好" : score >= 6 ? "合格" : "需加强";
+      return {
+        studentName: document.getElementById("studentName").value || "未填写姓名",
+        studentClass: document.getElementById("studentClass").value || "未填写班级",
+        studentGroup: document.getElementById("studentGroup").value || "未填写小组",
+        score,
+        totalScore:10,
+        correct,
+        totalItems:5,
+        level,
+        rows
+      };
+    }
+
+    async function saveSubmission(submission){
+      const record = { ...submission, id:Date.now(), createdAt:new Date().toISOString() };
+      try{
+        const response = await fetch("/api/task3/submit", {
+          method:"POST",
+          headers:{"Content-Type":"application/json"},
+          body:JSON.stringify(record)
+        });
+        if(!response.ok) throw new Error("server error");
+        return { ok:true, mode:"server" };
+      }catch(error){
+        try{
+          const records = JSON.parse(localStorage.getItem("task3_submissions") || "[]");
+          records.unshift(record);
+          localStorage.setItem("task3_submissions", JSON.stringify(records.slice(0, 300)));
+          return { ok:true, mode:"local" };
+        }catch(localError){
+          console.warn("无法写入本地记录，但得分已正常显示。", localError);
+          return { ok:false, mode:"preview" };
+        }
+      }
+    }
+
+    function submitAnswer(){
+      const submission = collectResult();
+      // 先显示分数，避免离线预览、浏览器拦截存储或接口不可用时影响学生查看结果。
+      renderResult(submission, "preview");
+      saveSubmission(submission).then(saveResult => {
+        updateSaveNote(saveResult.mode);
+      }).catch(() => updateSaveNote("preview"));
+    }
+
+    function renderResult(submission, saveMode){
+      const { studentName, studentClass, studentGroup, score, correct, level, rows } = submission;
+      const result = document.getElementById("result");
+      result.className = "result show";
+      result.innerHTML = `
+        <div class="section-title">
+          <div><h2>提交成功</h2><p class="muted">${escapeHTML(studentName)}｜${escapeHTML(studentClass)}｜${escapeHTML(studentGroup)}</p></div>
+          <div class="score-large">${score}</div>
+        </div>
+        <div class="score-detail">
+          <div class="score-card"><span>正确配对</span><b>${correct}/5</b></div>
+          <div class="score-card"><span>得分</span><b>${score}/10</b></div>
+          <div class="score-card"><span>等级</span><b>${level}</b></div>
+        </div>
+        <div class="tip"><b>反馈：</b>社会经济因素推动茶产业从单一种植走向茶旅融合和综合发展。${score < 10 ? "请根据下方正确答案再次检查“政策、旅游文化、基础设施、交通、市场”的含义。" : "你的配对全部正确，能够准确识别推动茶园发展的主要社会经济因素。"}</div>
+        <div id="saveNote" class="save-note ${saveMode === "server" ? "save-ok" : "save-local"}">${saveMode === "server" ? "已同步到总分汇总页和教师端。点击页面上方“教师查看”即可查看统计。" : saveMode === "local" ? "当前是单机打开模式，记录已保存到本机浏览器。点击页面上方“教师查看”可查看本机演示记录。" : "分数已显示。当前预览环境可能不支持保存记录；正式部署后教师端可集中统计。"}</div>
+        <h3 style="margin:18px 0 8px;color:#173d28;">正确答案</h3>
+        <table class="answer-table">
+          <thead><tr><th>材料证据</th><th>你的配对</th><th>正确因素</th><th>结果</th></tr></thead>
+          <tbody>
+            ${rows.map(row => `<tr><td>${escapeHTML(row.text)}</td><td>${escapeHTML(row.selectedFactor)}</td><td>${escapeHTML(row.correctFactor)}</td><td>${row.isCorrect ? "正确" : "需修改"}</td></tr>`).join("")}
+          </tbody>
+        </table>
+      `;
+      result.scrollIntoView({behavior:"smooth", block:"start"});
+    }
+
+    function updateSaveNote(saveMode){
+      const note = document.getElementById("saveNote");
+      if(!note) return;
+      if(saveMode === "server"){
+        note.className = "save-note save-ok";
+        note.textContent = "已同步到总分汇总页和教师端。点击页面上方“教师查看”即可查看统计。";
+      }else if(saveMode === "local"){
+        note.className = "save-note save-local";
+        note.textContent = "当前是单机打开模式，记录已保存到本机浏览器。点击页面上方“教师查看”可查看本机演示记录。";
+      }else{
+        note.className = "save-note save-local";
+        note.textContent = "分数已显示。当前预览环境可能不支持保存记录；正式部署后教师端可集中统计。";
+      }
+    }
+
+    function getTeacherKey(){ return document.getElementById("teacherKey").value.trim(); }
+
+    async function loadTeacherData(){
+      const key = getTeacherKey();
+      if(!key){ alert("请先输入教师口令。默认口令为 tea123。"); return; }
+      try{
+        const response = await fetch(`/api/task3/submissions?key=${encodeURIComponent(key)}`);
+        if(!response.ok){
+          const data = await response.json().catch(() => ({}));
+          alert(data.message || "教师口令不正确。");
+          return;
+        }
+        const data = await response.json();
+        renderTeacherData(data.submissions || [], data.stats || {});
+      }catch(error){
+        if(key !== TEACHER_PASSWORD){ alert("教师口令不正确。默认口令为 tea123。"); return; }
+        const localRecords = JSON.parse(localStorage.getItem("task3_submissions") || "[]");
+        renderTeacherData(localRecords, buildLocalStats(localRecords));
+      }
+    }
+
+    async function clearTeacherData(){
+      const key = getTeacherKey();
+      if(!key){ alert("请先输入教师口令。默认口令为 tea123。"); return; }
+      if(!confirm("确定清空所有学生提交记录吗？此操作不可恢复。")) return;
+      try{
+        const response = await fetch(`/api/task3/clear?key=${encodeURIComponent(key)}`, { method:"POST" });
+        if(!response.ok){
+          const data = await response.json().catch(() => ({}));
+          alert(data.message || "清空失败，请检查教师口令。");
+          return;
+        }
+      }catch(error){
+        if(key !== TEACHER_PASSWORD){ alert("教师口令不正确。默认口令为 tea123。"); return; }
+        localStorage.removeItem("task3_submissions");
+      }
+      loadTeacherData();
+    }
+
+    function renderTeacherData(submissions, stats){
+      document.getElementById("teacherPanel").style.display = "block";
+      document.getElementById("factorPanel").style.display = "block";
+      document.getElementById("issuePanel").style.display = "block";
+      document.getElementById("recordsPanel").style.display = "block";
+      const total = stats.totalSubmissions || submissions.length || 0;
+      document.getElementById("teacherStats").innerHTML = `
+        <div class="score-card"><span>提交人数</span><b>${total}</b></div>
+        <div class="score-card"><span>平均分</span><b>${stats.avgScore || 0}/10</b></div>
+        <div class="score-card"><span>平均正确率</span><b>${stats.avgAccuracy || 0}%</b></div>
+        <div class="score-card"><span>满分人数</span><b>${stats.fullMarkCount || 0}</b></div>
+      `;
+      renderFactorStats(stats.factorAccuracy || []);
+      renderCommonIssues(stats.commonIssues || []);
+      renderRecordsTable(submissions);
+    }
+
+    function renderFactorStats(items){
+      const wrap = document.getElementById("factorStats");
+      if(!items.length){ wrap.innerHTML = `<div class="empty-state">暂无提交记录。</div>`; return; }
+      wrap.innerHTML = `
+        <table class="answer-table">
+          <thead><tr><th>因素</th><th>正确次数</th><th>错误次数</th><th>正确率</th><th>讲评建议</th></tr></thead>
+          <tbody>
+            ${items.map(item => `<tr><td>${escapeHTML(item.factor)}</td><td>${item.correct}/${item.total}</td><td>${item.wrong}</td><td>${item.accuracy}%</td><td>${item.accuracy < 80 ? "建议重点讲评，结合材料关键词再辨析。" : "掌握较好，可简要巩固。"}</td></tr>`).join("")}
+          </tbody>
+        </table>
+      `;
+    }
+
+    function renderCommonIssues(items){
+      const wrap = document.getElementById("commonIssues");
+      if(!items.length){ wrap.innerHTML = `<div class="empty-state">暂无明显共性问题。</div>`; return; }
+      wrap.innerHTML = `<div class="issue-list">${items.map(item => `<div class="issue-item"><b>${item.count} 次</b><span>${escapeHTML(item.text)}</span></div>`).join("")}</div>`;
+    }
+
+    function renderRecordsTable(submissions){
+      const table = document.getElementById("recordsTable");
+      if(!submissions.length){ table.innerHTML = `<tbody><tr><td>暂无提交记录。</td></tr></tbody>`; return; }
+      table.innerHTML = `
+        <thead><tr><th>提交时间</th><th>班级</th><th>姓名</th><th>小组</th><th>得分</th><th>正确率</th><th>错误点</th></tr></thead>
+        <tbody>
+          ${submissions.map(item => {
+            const wrongs = (item.rows || []).filter(row => !row.isCorrect);
+            return `<tr>
+              <td>${formatTime(item.createdAt)}</td>
+              <td>${escapeHTML(item.studentClass || "未填写班级")}</td>
+              <td>${escapeHTML(item.studentName || "未填写姓名")}</td>
+              <td>${escapeHTML(item.studentGroup || "未填写小组")}</td>
+              <td><b>${Number(item.score || 0)}/10</b></td>
+              <td>${Math.round((Number(item.correct || 0) / 5) * 100)}%</td>
+              <td>${wrongs.length ? wrongs.map(row => `${escapeHTML(row.text)}：误选“${escapeHTML(row.selectedFactor)}”`).join("<br>") : "全部正确"}</td>
+            </tr>`;
+          }).join("")}
+        </tbody>
+      `;
+    }
+
+    function buildLocalStats(submissions){
+      const totalSubmissions = submissions.length;
+      const avgScore = totalSubmissions ? +(submissions.reduce((sum, item) => sum + Number(item.score || 0), 0) / totalSubmissions).toFixed(1) : 0;
+      const avgAccuracy = totalSubmissions ? +((submissions.reduce((sum, item) => sum + Number(item.correct || 0), 0) / (totalSubmissions * 5)) * 100).toFixed(1) : 0;
+      const fullMarkCount = submissions.filter(item => Number(item.score) === 10).length;
+      const factorStats = {};
+      const mistakeMap = {};
+      submissions.forEach(item => {
+        (item.rows || []).forEach(row => {
+          const factor = row.correctFactor || "未分类";
+          if(!factorStats[factor]) factorStats[factor] = { factor, total:0, correct:0, wrong:0, accuracy:0 };
+          factorStats[factor].total += 1;
+          if(row.isCorrect) factorStats[factor].correct += 1;
+          else{
+            factorStats[factor].wrong += 1;
+            const key = `${row.text} → 误选为“${row.selectedFactor || "未配对"}”，正确为“${row.correctFactor}”`;
+            mistakeMap[key] = (mistakeMap[key] || 0) + 1;
+          }
+        });
+      });
+      const factorAccuracy = Object.values(factorStats).map(item => ({ ...item, accuracy: item.total ? +((item.correct / item.total) * 100).toFixed(1) : 0 })).sort((a,b) => a.accuracy - b.accuracy);
+      const commonIssues = Object.entries(mistakeMap).sort((a,b) => b[1] - a[1]).slice(0, 8).map(([text, count]) => ({ text, count }));
+      return { totalSubmissions, avgScore, avgAccuracy, fullMarkCount, factorAccuracy, commonIssues };
+    }
+
+    function formatTime(value){
+      if(!value) return "";
+      const date = new Date(value);
+      if(Number.isNaN(date.getTime())) return value;
+      return date.toLocaleString("zh-CN", { hour12:false });
+    }
+
+    function escapeHTML(str){
+      return String(str || "").replace(/[&<>"']/g, s => ({ "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;", "'":"&#39;" }[s]));
+    }
+
+    bindModeSwitch();
+    renderCards();
+    setupDrop();
+  </script>
+</body>
+</html>

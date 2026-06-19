@@ -1,0 +1,16 @@
+{
+  "name": "yanzike-score-summary-system",
+  "version": "1.0.0",
+  "description": "燕子窠生态智慧农业探究作业：四个任务最终得分汇总系统",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js"
+  },
+  "dependencies": {
+    "express": "^4.19.2"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}

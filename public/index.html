@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>燕子窠生态智慧农业探究作业｜四任务总分汇总</title>
+<style>
+:root{--leaf:#2f7d4a;--dark:#174b31;--tea:#b98230;--paper:#fffdf7;--bg:#f3f8ef;--line:#d8e4dc;--ink:#24312c;--muted:#68786f;--shadow:0 14px 34px rgba(31,78,50,.12);--soft:#eef7ef;--warn:#fff4e2;--warnink:#8a5a10;--red:#cc7466}
+*{box-sizing:border-box}body{margin:0;font-family:"Microsoft YaHei","PingFang SC",Arial,sans-serif;color:var(--ink);background:linear-gradient(180deg,#dcefea 0,#f6faf3 300px,var(--bg))}button,input{font:inherit}.topbar{position:sticky;top:0;z-index:10;display:flex;justify-content:space-between;gap:16px;align-items:center;padding:18px clamp(16px,4vw,42px);color:#fff;background:linear-gradient(90deg,var(--dark),var(--leaf));box-shadow:0 8px 20px rgba(23,75,49,.18)}.topbar p{margin:0 0 4px;color:rgba(255,255,255,.8)}.topbar h1{margin:0;font-size:clamp(22px,3vw,32px)}.nav{display:flex;gap:8px;flex-wrap:wrap}.btn{border:1px solid rgba(255,255,255,.35);border-radius:10px;padding:10px 14px;color:#fff;background:rgba(255,255,255,.12);cursor:pointer;text-decoration:none;white-space:nowrap}.btn.primary{background:#fff;color:var(--dark)}main{padding:26px clamp(12px,4vw,42px) 48px}.hero{display:grid;grid-template-columns:1.28fr .72fr;gap:18px;align-items:stretch}.card{border:1px solid var(--line);border-radius:16px;background:rgba(255,255,255,.96);box-shadow:var(--shadow)}.pad{padding:22px}.eyebrow{display:inline-block;margin-bottom:10px;padding:5px 12px;border-radius:999px;background:#eaf6ec;color:var(--dark);font-weight:700;font-size:13px}.hero h2{margin:0 0 10px;font-size:26px}.muted{color:var(--muted);line-height:1.7}.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}.solid{border:1px solid var(--leaf);border-radius:10px;padding:11px 16px;color:#fff;background:var(--leaf);cursor:pointer;text-decoration:none}.ghost{border:1px solid var(--line);border-radius:10px;padding:11px 16px;color:var(--ink);background:#fff;cursor:pointer;text-decoration:none}.danger{border-color:#cc7466;color:#7d2d22}.stats{display:grid;grid-template-columns:repeat(5,minmax(150px,1fr));gap:14px;margin:20px 0}.stat{padding:18px;border:1px solid var(--line);border-radius:14px;background:#fff}.stat span{display:block;color:var(--muted);margin-bottom:8px}.stat b{font-size:28px;color:var(--dark)}.section-title{display:flex;justify-content:space-between;gap:12px;align-items:end;margin:18px 0 12px}.section-title h2{margin:0}.toolbar{display:flex;gap:10px;flex-wrap:wrap}.table-wrap{overflow:auto;border-radius:16px;border:1px solid var(--line);box-shadow:var(--shadow);background:#fff}table{width:100%;border-collapse:collapse;min-width:1280px}th,td{padding:12px 14px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}th{position:sticky;top:0;background:#eef7ef;color:var(--dark);z-index:1}.score{font-weight:800;color:var(--dark)}.tag{display:inline-block;padding:4px 9px;border-radius:999px;background:#eaf6ec;color:var(--dark);font-weight:700;font-size:12px;line-height:1.4}.tag.warn{background:var(--warn);color:var(--warnink)}.tag.gray{background:#eef1ef;color:#5d6d65}.detail{font-size:13px;color:var(--muted);line-height:1.6}.empty{padding:28px;text-align:center;color:var(--muted)}.note{margin-top:14px;padding:14px 16px;border-radius:12px;background:#fffdf7;border:1px solid #ead7ad;line-height:1.8}.pillbar{height:10px;border-radius:999px;background:#e2ebe5;overflow:hidden;margin-top:8px}.pillbar div{height:100%;background:linear-gradient(90deg,var(--tea),var(--leaf))}.small{font-size:13px}.search{width:min(420px,100%);border:1px solid var(--line);border-radius:10px;padding:11px 13px;background:#fff}.task-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:14px}.task-card{padding:12px;border-radius:12px;border:1px solid var(--line);background:#fbfdf9}.task-card b{color:var(--dark)}.task-card span{display:block;margin-top:4px;color:var(--muted);font-size:13px}.demo-watermark{display:none;margin-left:10px;color:#8a5a10;font-weight:700}.demo .demo-watermark{display:inline}@media(max-width:1100px){.stats{grid-template-columns:repeat(2,1fr)}.task-grid{grid-template-columns:repeat(2,1fr)}}@media(max-width:900px){.topbar,.hero,.section-title{grid-template-columns:1fr;flex-direction:column;align-items:stretch}}@media(max-width:620px){.stats,.task-grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div><p>八年级地理 · 农业专题 · 燕子窠生态智慧农业探究作业</p><h1>四任务总分汇总中心</h1></div>
+  <div class="nav"><a class="btn primary" href="/task1/">任务一</a><a class="btn primary" href="/task2/">任务二</a><a class="btn primary" href="/task3/">任务三</a><a class="btn primary" href="/task4/">任务四</a><button class="btn" onclick="showMockScores()">模拟页面</button><button class="btn" onclick="loadScores()">读取真实数据</button></div>
+</header>
+<main>
+  <section class="hero">
+    <div class="card pad">
+      <span class="eyebrow">自动汇总四个任务的最终得分</span>
+      <h2>学生完成各任务后，这里显示每个任务最终得分与综合得分 <span class="demo-watermark">当前为模拟数据</span></h2>
+      <p class="muted">系统按“姓名 + 小组”合并同一名学生的任务记录。任务一、任务二、任务三、任务四均已接入汇总接口，学生提交后最终得分会自动进入本页。</p>
+      <div class="task-grid" id="taskCards"></div>
+      <div class="actions"><a class="solid" href="/task1/">进入任务一</a><a class="solid" href="/task2/">进入任务二</a><a class="solid" href="/task3/">进入任务三</a><a class="solid" href="/task4/">进入任务四</a><button class="ghost" onclick="showMockScores()">显示模拟页面</button><button class="ghost" onclick="exportCSV()">导出CSV</button><button class="ghost danger" onclick="clearScores()">清空真实汇总</button></div>
+    </div>
+    <div class="card pad">
+      <h2>教师使用提示</h2>
+      <p class="muted">课堂展示时可先点击“模拟页面”，查看最终效果；正式上课时点击“读取真实数据”，学生提交后会显示真实成绩。</p>
+      <div class="note small"><b>满分说明：</b>系统已按四个任务程序的实际满分汇总：任务一 30 分、任务二 23 分、任务三 10 分、任务四 20 分，综合满分 83 分。</div>
+    </div>
+  </section>
+
+  <section class="stats" id="stats"></section>
+
+  <div class="section-title">
+    <div><h2>班级任务最终得分汇总</h2><p class="muted" id="summaryText">正在读取数据……</p></div>
+    <div class="toolbar"><input class="search" id="keyword" placeholder="按姓名、班级、小组搜索" oninput="renderTable()"><button class="ghost" onclick="loadScores()">刷新真实数据</button><button class="ghost" onclick="showMockScores()">模拟数据</button></div>
+  </div>
+  <div class="table-wrap"><table><thead id="thead"></thead><tbody id="scoreTable"></tbody></table></div>
+  <div class="note"><b>教师解读：</b>本页重点看三个层次：①每个任务的最终得分；②四个任务合计后的综合得分；③未完成任务的学生名单，便于课堂追踪与作业反馈。</div>
+</main>
+<script>
+// 这里按四个任务程序的实际满分设置。
+const TASKS={
+  task1:{name:'任务一：自然密码',short:'任务一',max:30},
+  task2:{name:'任务二：科技密码',short:'任务二',max:23},
+  task3:{name:'任务三：产业密码',short:'任务三',max:10},
+  task4:{name:'任务四：发展密码',short:'任务四',max:20}
+};
+const TASK_IDS=Object.keys(TASKS);
+const TOTAL_MAX=TASK_IDS.reduce((sum,id)=>sum+TASKS[id].max,0);
+let rawScores=[];
+let grouped=[];
+let demoMode=false;
+const MOCK=[
+  {taskId:'task1',taskName:TASKS.task1.name,name:'陈一诺',class:'八年级1班',group:'第一小组',score:27,maxScore:30,level:'良好',detail:{breakdown:'自然条件提取完整，能说明地形、气候、土壤对茶叶生长的影响。'},updatedAt:'2026-06-19T09:18:00.000Z'},
+  {taskId:'task2',taskName:TASKS.task2.name,name:'陈一诺',class:'八年级1班',group:'第一小组',score:21,maxScore:23,level:'优秀',detail:{breakdown:'能准确说明套种、智慧气象站与生态效益之间的关系。'},updatedAt:'2026-06-19T09:26:00.000Z'},
+  {taskId:'task3',taskName:TASKS.task3.name,name:'陈一诺',class:'八年级1班',group:'第一小组',score:9,maxScore:10,level:'优秀',detail:{breakdown:'能从茶旅融合、品牌建设、市场需求等角度说明产业发展条件。'},updatedAt:'2026-06-19T09:34:00.000Z'},
+  {taskId:'task4',taskName:TASKS.task4.name,name:'陈一诺',class:'八年级1班',group:'第一小组',score:18,maxScore:20,level:'优秀',detail:{breakdown:'能概括现代农业可持续发展的路径，表达较清楚。'},updatedAt:'2026-06-19T09:42:00.000Z'},
+  {taskId:'task1',taskName:TASKS.task1.name,name:'林子涵',class:'八年级1班',group:'第二小组',score:24,maxScore:30,level:'良好',detail:{breakdown:'能提取主要自然条件，但因果表达还可更具体。'},updatedAt:'2026-06-19T09:19:00.000Z'},
+  {taskId:'task2',taskName:TASKS.task2.name,name:'林子涵',class:'八年级1班',group:'第二小组',score:18.5,maxScore:23,level:'良好',detail:{breakdown:'对科技措施理解较好，生态效益分析略简单。'},updatedAt:'2026-06-19T09:28:00.000Z'},
+  {taskId:'task3',taskName:TASKS.task3.name,name:'林子涵',class:'八年级1班',group:'第二小组',score:8,maxScore:10,level:'良好',detail:{breakdown:'任务结构完整，但产业要素联系不足。'},updatedAt:'2026-06-19T09:36:00.000Z'},
+  {taskId:'task4',taskName:TASKS.task4.name,name:'林子涵',class:'八年级1班',group:'第二小组',score:16,maxScore:20,level:'良好',detail:{breakdown:'发展路径归纳基本到位。'},updatedAt:'2026-06-19T09:43:00.000Z'},
+  {taskId:'task1',taskName:TASKS.task1.name,name:'黄梓萱',class:'八年级1班',group:'第三小组',score:19,maxScore:30,level:'合格',detail:{breakdown:'能找到部分条件，但缺少对农业生产影响的解释。'},updatedAt:'2026-06-19T09:20:00.000Z'},
+  {taskId:'task2',taskName:TASKS.task2.name,name:'黄梓萱',class:'八年级1班',group:'第三小组',score:15,maxScore:23,level:'合格',detail:{breakdown:'能说出套种措施，科技与生态之间的联系还不够清楚。'},updatedAt:'2026-06-19T09:29:00.000Z'},
+  {taskId:'task3',taskName:TASKS.task3.name,name:'黄梓萱',class:'八年级1班',group:'第三小组',score:6,maxScore:10,level:'合格',detail:{breakdown:'产业分析基本可行，但缺少数据和材料支撑。'},updatedAt:'2026-06-19T09:38:00.000Z'},
+  {taskId:'task1',taskName:TASKS.task1.name,name:'吴明泽',class:'八年级1班',group:'第四小组',score:29,maxScore:30,level:'优秀',detail:{breakdown:'条件提取准确，因果链完整。'},updatedAt:'2026-06-19T09:21:00.000Z'},
+  {taskId:'task2',taskName:TASKS.task2.name,name:'吴明泽',class:'八年级1班',group:'第四小组',score:22,maxScore:23,level:'优秀',detail:{breakdown:'能综合分析科技特派员、套种与智慧监测的作用。'},updatedAt:'2026-06-19T09:31:00.000Z'},
+  {taskId:'task3',taskName:TASKS.task3.name,name:'吴明泽',class:'八年级1班',group:'第四小组',score:10,maxScore:10,level:'优秀',detail:{breakdown:'产业链、品牌和茶旅融合分析完整。'},updatedAt:'2026-06-19T09:39:00.000Z'},
+  {taskId:'task4',taskName:TASKS.task4.name,name:'吴明泽',class:'八年级1班',group:'第四小组',score:19,maxScore:20,level:'优秀',detail:{breakdown:'发展思路表达清楚，能体现生态与产业融合。'},updatedAt:'2026-06-19T09:45:00.000Z'}
+];
+function fmt(n){const x=Number(n||0);return Number.isInteger(x)?String(x):x.toFixed(1).replace(/\.0$/,'')}
+function pct(score,max){return max?Math.max(0,Math.min(100,Math.round(Number(score||0)/max*100))):0}
+function level(total){const p=total/TOTAL_MAX*100;if(p>=90)return '优秀';if(p>=80)return '良好';if(p>=60)return '合格';return '待提升'}
+function esc(s){return String(s??'').replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]))}
+function studentKey(record){return `${record.name||'未命名学生'}::${record.group||'未填写'}`.toLowerCase()}
+function setupStatic(){
+  document.getElementById('taskCards').innerHTML=TASK_IDS.map(id=>`<div class="task-card"><b>${TASKS[id].name}</b><span>满分 ${TASKS[id].max} 分</span></div>`).join('');
+  document.getElementById('thead').innerHTML=`<tr><th>学生</th><th>班级/小组</th>${TASK_IDS.map(id=>`<th>${TASKS[id].short}最终得分</th>`).join('')}<th>综合得分</th><th>完成情况</th><th>最近更新时间</th><th>分项说明</th></tr>`;
+}
+async function loadScores(){
+  demoMode=false;document.body.classList.remove('demo');
+  try{const res=await fetch('/api/task-scores');if(!res.ok)throw new Error('读取失败');rawScores=await res.json();}
+  catch(err){rawScores=JSON.parse(localStorage.getItem('yanzike_task_score_cache')||'[]');}
+  buildGroups();renderStats();renderTable();
+}
+function showMockScores(){
+  demoMode=true;document.body.classList.add('demo');
+  rawScores=MOCK.map(r=>({...r,studentKey:studentKey(r)}));
+  buildGroups();renderStats();renderTable();
+}
+function buildGroups(){
+  const map=new Map();
+  rawScores.forEach(r=>{
+    const key=r.studentKey || studentKey(r);
+    if(!map.has(key)) map.set(key,{key,name:r.name||'未命名学生',class:r.class||'',group:r.group||'未填写',tasks:{},updatedAt:r.updatedAt||''});
+    const g=map.get(key);
+    g.name=g.name||r.name; if(r.class) g.class=r.class; if(r.group) g.group=r.group;
+    g.tasks[r.taskId]=r;
+    if((r.updatedAt||'')>g.updatedAt) g.updatedAt=r.updatedAt||g.updatedAt;
+  });
+  grouped=[...map.values()].sort((a,b)=>(a.name+a.group).localeCompare(b.name+b.group,'zh-CN'));
+}
+function avg(arr){return arr.length?(arr.reduce((a,b)=>a+Number(b||0),0)/arr.length):0}
+function renderStats(){
+  const count=grouped.length;
+  const complete=grouped.filter(g=>TASK_IDS.every(id=>g.tasks[id])).length;
+  const taskStats=TASK_IDS.map(id=>{const scores=rawScores.filter(r=>r.taskId===id).map(r=>Number(r.score||0));return {id,avg:avg(scores),count:scores.length};});
+  const totals=grouped.map(g=>TASK_IDS.reduce((sum,id)=>sum+Number(g.tasks[id]?.score||0),0));
+  const statHtml=[`<div class="stat"><span>已记录学生</span><b>${count}</b><div class="detail">四任务完成：${complete}人</div></div>`]
+    .concat(taskStats.map(t=>`<div class="stat"><span>${TASKS[t.id].short}平均分 /${TASKS[t.id].max}</span><b>${fmt(t.avg)}</b><div class="detail">已提交：${t.count}人</div><div class="pillbar"><div style="width:${pct(t.avg,TASKS[t.id].max)}%"></div></div></div>`))
+    .concat(`<div class="stat"><span>综合平均分 /${TOTAL_MAX}</span><b>${fmt(avg(totals))}</b><div class="pillbar"><div style="width:${pct(avg(totals),TOTAL_MAX)}%"></div></div></div>`);
+  document.getElementById('stats').innerHTML=statHtml.join('');
+  document.getElementById('summaryText').textContent=(demoMode?'当前为模拟页面：':'当前为真实数据：')+`共读取 ${rawScores.length} 条任务得分记录，合并为 ${count} 名学生。`;
+}
+function renderTable(){
+  const kw=document.getElementById('keyword').value.trim().toLowerCase();
+  const list=grouped.filter(g=>!kw || [g.name,g.class,g.group].join(' ').toLowerCase().includes(kw));
+  const body=document.getElementById('scoreTable');
+  const colspan=TASK_IDS.length+6;
+  if(!list.length){body.innerHTML=`<tr><td colspan="${colspan}"><div class="empty">暂无匹配数据。学生提交任务后，会自动出现在这里。也可以点击“模拟页面”查看最终效果。</div></td></tr>`;return;}
+  body.innerHTML=list.map(g=>{
+    const total=TASK_IDS.reduce((sum,id)=>sum+Number(g.tasks[id]?.score||0),0);
+    const doneIds=TASK_IDS.filter(id=>g.tasks[id]);
+    const missing=TASK_IDS.filter(id=>!g.tasks[id]);
+    const status=missing.length===0?'<span class="tag">四个任务已完成</span>':'<span class="tag warn">未完成：'+missing.map(id=>TASKS[id].short).join('、')+'</span>';
+    const detail=TASK_IDS.map(id=>g.tasks[id]?.detail?.breakdown?`<b>${TASKS[id].short}：</b>${esc(g.tasks[id].detail.breakdown)}`:'').filter(Boolean).join('<br>');
+    return `<tr>
+      <td><b>${esc(g.name)}</b></td>
+      <td>${esc(g.class||'未填写班级')}<br><span class="detail">${esc(g.group||'未填写小组')}</span></td>
+      ${TASK_IDS.map(id=>scoreCell(g.tasks[id],TASKS[id].max)).join('')}
+      <td class="score">${fmt(total)} / ${TOTAL_MAX}<div class="detail">综合等级：${level(total)}</div><div class="pillbar"><div style="width:${pct(total,TOTAL_MAX)}%"></div></div></td>
+      <td>${status}<div class="detail">已完成 ${doneIds.length}/${TASK_IDS.length}</div></td>
+      <td><span class="detail">${g.updatedAt?new Date(g.updatedAt).toLocaleString('zh-CN'):'—'}</span></td>
+      <td><div class="detail">${detail||'暂无分项说明'}</div></td>
+    </tr>`;
+  }).join('');
+}
+function scoreCell(r,defaultMax){
+  if(!r)return `<td class="score">— / ${defaultMax}<div class="detail">待提交</div></td>`;
+  const max=Number(r.maxScore||defaultMax);
+  return `<td class="score">${fmt(r.score)} / ${fmt(max)}<div class="detail">等级：${esc(r.level||level(Number(r.score||0)/max*TOTAL_MAX))}</div></td>`;
+}
+function exportCSV(){
+  if(!grouped.length){alert('暂无数据可导出');return;}
+  const rows=[['姓名','班级','小组',...TASK_IDS.map(id=>`${TASKS[id].short}最终得分/${TASKS[id].max}`),`综合得分/${TOTAL_MAX}`,'完成情况','最近更新时间']];
+  grouped.forEach(g=>{const scores=TASK_IDS.map(id=>g.tasks[id]?.score??'');const total=scores.reduce((sum,s)=>sum+Number(s||0),0);rows.push([g.name,g.class||'',g.group||'',...scores,total,TASK_IDS.every(id=>g.tasks[id])?'四个任务已完成':'未完成',g.updatedAt||'']);});
+  const csv=rows.map(r=>r.map(c=>'"'+String(c??'').replaceAll('"','""')+'"').join(',')).join('\n');
+  const blob=new Blob(['\ufeff'+csv],{type:'text/csv;charset=utf-8'});const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download='燕子窠作业四任务总分汇总.csv';a.click();URL.revokeObjectURL(url);
+}
+async function clearScores(){
+  if(!confirm('确定清空真实总分汇总数据吗？模拟数据不会被保存。'))return;
+  try{await fetch('/api/task-scores',{method:'DELETE'});}catch(err){localStorage.removeItem('yanzike_task_score_cache');}
+  rawScores=[];demoMode=false;document.body.classList.remove('demo');buildGroups();renderStats();renderTable();
+}
+setupStatic();
+if(location.search.includes('demo=1')) showMockScores(); else loadScores();
+</script>
+</body>
+</html>
